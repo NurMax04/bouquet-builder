@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Пример: конструктор на чужом сайте</title>
+  <!-- Стили «чужого» сайта нарочно агрессивные: виджет живёт в Shadow DOM, и они его не ломают -->
+  <style>
+    body { margin: 0; font: 18px/1.6 'Comic Sans MS', cursive; background: #fff8e8; color: #402; }
+    header { background: #402; color: #fff; padding: 18px 24px; }
+    main { max-width: 1100px; margin: 0 auto; padding: 24px; }
+    button { background: orange !important; border-radius: 0 !important; }
+    h2 { color: purple; text-transform: uppercase; }
+  </style>
+</head>
+<body>
+  <header>Сайт любого цветочного магазина</header>
+  <main>
+    <h2>Соберите свой букет</h2>
+    <p>Ниже — тот же конструктор, вставленный двумя строками кода.</p>
+
+    <!-- ===== Вставка конструктора: 2 строки ===== -->
+    <div data-bouquet-builder data-config='{"shopName":"Пример магазина","lang":"kk","whatsapp":"77000000000","persist":false}'></div>
+    <script src="dist/bouquet-builder.js"></script>
+    <!-- ========================================== -->
+
+    <p>Свои данные: <code>supabase</code>, <code>catalogUrl</code>, <code>theme</code> — см. README.md.</p>
+  </main>
+</body>
+</html>

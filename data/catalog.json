@@ -1,0 +1,300 @@
+{
+  "currency": "₸",
+  "serviceFee": 1500,
+  "flowers": [
+    {
+      "id": "rose", "group": "main", "render": "rose",
+      "name": {"ru": "Роза", "kk": "Раушан гүл", "en": "single-headed hybrid tea roses"},
+      "note": {"ru": "Эквадор, стебель 60 см", "kk": "Эквадор, сабағы 60 см"},
+      "headCm": 6.5, "stemCm": 60, "price": 1200, "photo": "assets/flowers/rose.jpg",
+      "colors": [
+        {"id": "red", "hex": "#B3122E", "name": {"ru": "Красная", "kk": "Қызыл", "en": "deep red"}},
+        {"id": "pink", "hex": "#F09AB0", "name": {"ru": "Розовая", "kk": "Қызғылт", "en": "soft pink"}},
+        {"id": "white", "hex": "#F6F2EA", "name": {"ru": "Белая", "kk": "Ақ", "en": "pure white"}},
+        {"id": "cream", "hex": "#F2DFBC", "name": {"ru": "Кремовая", "kk": "Кремді", "en": "cream"}},
+        {"id": "yellow", "hex": "#F5C842", "name": {"ru": "Жёлтая", "kk": "Сары", "en": "bright yellow"}},
+        {"id": "peach", "hex": "#F5AE8A", "name": {"ru": "Персиковая", "kk": "Шабдалы", "en": "peach"}},
+        {"id": "burgundy", "hex": "#6A0F23", "name": {"ru": "Бордовая", "kk": "Қою қызыл", "en": "dark burgundy"}},
+        {"id": "lilac", "hex": "#C3A3D6", "name": {"ru": "Сиреневая", "kk": "Ақшыл күлгін", "en": "lavender lilac"}}
+      ]
+    },
+    {
+      "id": "spray-rose", "group": "accent", "render": "sprayRose",
+      "name": {"ru": "Кустовая роза", "kk": "Бұталы раушан", "en": "spray roses (each stem with 4-6 small rose heads)"},
+      "note": {"ru": "4–6 бутонов на ветке", "kk": "Бір бұтақта 4–6 гүл"},
+      "headCm": 9, "stemCm": 50, "price": 1800, "photo": "assets/flowers/spray-rose.jpg",
+      "colors": [
+        {"id": "pink", "hex": "#F3A7BC", "name": {"ru": "Розовая", "kk": "Қызғылт", "en": "pink"}},
+        {"id": "white", "hex": "#F7F3EC", "name": {"ru": "Белая", "kk": "Ақ", "en": "white"}},
+        {"id": "peach", "hex": "#F7BE99", "name": {"ru": "Персиковая", "kk": "Шабдалы", "en": "peach"}},
+        {"id": "red", "hex": "#C21D3A", "name": {"ru": "Красная", "kk": "Қызыл", "en": "red"}}
+      ]
+    },
+    {
+      "id": "peony", "group": "main", "render": "peony",
+      "name": {"ru": "Пион", "kk": "Пион", "en": "fully opened lush peonies"},
+      "note": {"ru": "Сезонный, крупный бутон", "kk": "Маусымдық, ірі гүл"},
+      "headCm": 12, "stemCm": 55, "price": 3500, "photo": "assets/flowers/peony.jpg",
+      "colors": [
+        {"id": "pink", "hex": "#F2A2BE", "name": {"ru": "Розовый", "kk": "Қызғылт", "en": "pink"}},
+        {"id": "white", "hex": "#FAF2EC", "name": {"ru": "Белый", "kk": "Ақ", "en": "white"}},
+        {"id": "coral", "hex": "#F28A74", "name": {"ru": "Коралловый", "kk": "Маржан", "en": "coral"}},
+        {"id": "burgundy", "hex": "#8C1D3D", "name": {"ru": "Бордовый", "kk": "Қою қызыл", "en": "burgundy"}}
+      ]
+    },
+    {
+      "id": "tulip", "group": "main", "render": "tulip",
+      "name": {"ru": "Тюльпан", "kk": "Қызғалдақ", "en": "tulips with closed cup-shaped heads"},
+      "note": {"ru": "Голландия, стебель 40 см", "kk": "Голландия, сабағы 40 см"},
+      "headCm": 5.5, "stemCm": 40, "price": 800, "photo": "assets/flowers/tulip.jpg",
+      "colors": [
+        {"id": "red", "hex": "#D3202F", "name": {"ru": "Красный", "kk": "Қызыл", "en": "red"}},
+        {"id": "yellow", "hex": "#F4C430", "name": {"ru": "Жёлтый", "kk": "Сары", "en": "yellow"}},
+        {"id": "pink", "hex": "#F28DB0", "name": {"ru": "Розовый", "kk": "Қызғылт", "en": "pink"}},
+        {"id": "white", "hex": "#F7F4EC", "name": {"ru": "Белый", "kk": "Ақ", "en": "white"}},
+        {"id": "purple", "hex": "#6C3D9E", "name": {"ru": "Фиолетовый", "kk": "Күлгін", "en": "purple"}},
+        {"id": "orange", "hex": "#F27A2A", "name": {"ru": "Оранжевый", "kk": "Сарғылт", "en": "orange"}}
+      ]
+    },
+    {
+      "id": "chrysanthemum", "group": "accent", "render": "chrysanthemum",
+      "name": {"ru": "Хризантема кустовая", "kk": "Бұталы хризантема", "en": "spray pompon chrysanthemums"},
+      "note": {"ru": "Ветка с 5–7 соцветиями", "kk": "Бұтақта 5–7 гүл"},
+      "headCm": 10, "stemCm": 60, "price": 1500, "photo": "assets/flowers/chrysanthemum.jpg",
+      "colors": [
+        {"id": "white", "hex": "#F5F3EA", "center": "#C9D88A", "name": {"ru": "Белая", "kk": "Ақ", "en": "white"}},
+        {"id": "yellow", "hex": "#F3CF45", "name": {"ru": "Жёлтая", "kk": "Сары", "en": "yellow"}},
+        {"id": "lilac", "hex": "#C99AD0", "name": {"ru": "Сиреневая", "kk": "Ақшыл күлгін", "en": "lilac"}},
+        {"id": "green", "hex": "#C6DC7A", "name": {"ru": "Зелёная", "kk": "Жасыл", "en": "lime green"}}
+      ]
+    },
+    {
+      "id": "gerbera", "group": "main", "render": "gerbera",
+      "name": {"ru": "Гербера", "kk": "Гербера", "en": "gerbera daisies"},
+      "note": {"ru": "Крупная ромашка, 10 см", "kk": "Ірі түймедақ, 10 см"},
+      "headCm": 10, "stemCm": 50, "price": 1000, "photo": "assets/flowers/gerbera.jpg",
+      "colors": [
+        {"id": "orange", "hex": "#F57C24", "center": "#3B2615", "name": {"ru": "Оранжевая", "kk": "Сарғылт", "en": "orange"}},
+        {"id": "pink", "hex": "#F06A97", "center": "#3B2615", "name": {"ru": "Розовая", "kk": "Қызғылт", "en": "hot pink"}},
+        {"id": "yellow", "hex": "#F7CD2E", "center": "#8A9A3A", "name": {"ru": "Жёлтая", "kk": "Сары", "en": "yellow"}},
+        {"id": "red", "hex": "#D6202E", "center": "#3B2615", "name": {"ru": "Красная", "kk": "Қызыл", "en": "red"}},
+        {"id": "white", "hex": "#F8F5EC", "center": "#9BAA45", "name": {"ru": "Белая", "kk": "Ақ", "en": "white"}}
+      ]
+    },
+    {
+      "id": "chamomile", "group": "accent", "render": "chamomile",
+      "name": {"ru": "Ромашка", "kk": "Түймедақ", "en": "chamomile daisies (matricaria sprays)"},
+      "note": {"ru": "Ветка с мелкими цветками", "kk": "Ұсақ гүлді бұтақ"},
+      "headCm": 9, "stemCm": 45, "price": 1100, "photo": "assets/flowers/chamomile.jpg",
+      "colors": [
+        {"id": "white", "hex": "#FBFAF5", "center": "#F2C230", "name": {"ru": "Белая", "kk": "Ақ", "en": "white with yellow centers"}}
+      ]
+    },
+    {
+      "id": "sunflower", "group": "main", "render": "sunflower",
+      "name": {"ru": "Подсолнух", "kk": "Күнбағыс", "en": "sunflowers"},
+      "note": {"ru": "Декоративный, 14 см", "kk": "Сәндік, 14 см"},
+      "headCm": 14, "stemCm": 60, "price": 1600, "photo": "assets/flowers/sunflower.jpg",
+      "colors": [
+        {"id": "yellow", "hex": "#F4B400", "center": "#4A2D14", "name": {"ru": "Жёлтый", "kk": "Сары", "en": "golden yellow"}}
+      ]
+    },
+    {
+      "id": "lily", "group": "main", "render": "lily",
+      "name": {"ru": "Лилия", "kk": "Лалагүл", "en": "open oriental lilies"},
+      "note": {"ru": "Восточная, ароматная", "kk": "Шығыс түрі, хош иісті"},
+      "headCm": 15, "stemCm": 70, "price": 2800, "photo": "assets/flowers/lily.jpg",
+      "colors": [
+        {"id": "white", "hex": "#FBF8F1", "name": {"ru": "Белая", "kk": "Ақ", "en": "white"}},
+        {"id": "pink", "hex": "#E8638F", "name": {"ru": "Розовая", "kk": "Қызғылт", "en": "pink stargazer"}},
+        {"id": "yellow", "hex": "#F6D04D", "name": {"ru": "Жёлтая", "kk": "Сары", "en": "yellow"}}
+      ]
+    },
+    {
+      "id": "carnation", "group": "accent", "render": "carnation",
+      "name": {"ru": "Гвоздика", "kk": "Қалампыр", "en": "carnations with ruffled petals"},
+      "note": {"ru": "Стойкая, до 3 недель", "kk": "3 аптаға дейін тұрады"},
+      "headCm": 6, "stemCm": 55, "price": 700, "photo": "assets/flowers/carnation.jpg",
+      "colors": [
+        {"id": "red", "hex": "#C81D32", "name": {"ru": "Красная", "kk": "Қызыл", "en": "red"}},
+        {"id": "white", "hex": "#F7F4EE", "name": {"ru": "Белая", "kk": "Ақ", "en": "white"}},
+        {"id": "pink", "hex": "#F3A0B8", "name": {"ru": "Розовая", "kk": "Қызғылт", "en": "pink"}},
+        {"id": "burgundy", "hex": "#701529", "name": {"ru": "Бордовая", "kk": "Қою қызыл", "en": "burgundy"}},
+        {"id": "peach", "hex": "#F4B696", "name": {"ru": "Персиковая", "kk": "Шабдалы", "en": "peach"}}
+      ]
+    },
+    {
+      "id": "hydrangea", "group": "main", "render": "hydrangea",
+      "name": {"ru": "Гортензия", "kk": "Гортензия", "en": "large mophead hydrangeas"},
+      "note": {"ru": "Шапка соцветия 18 см", "kk": "Гүл шоғыры 18 см"},
+      "headCm": 18, "stemCm": 50, "price": 4500, "photo": "assets/flowers/hydrangea.jpg",
+      "colors": [
+        {"id": "blue", "hex": "#8DB0E6", "name": {"ru": "Голубая", "kk": "Көгілдір", "en": "light blue"}},
+        {"id": "white", "hex": "#F4F4EE", "name": {"ru": "Белая", "kk": "Ақ", "en": "white"}},
+        {"id": "pink", "hex": "#EFA7C4", "name": {"ru": "Розовая", "kk": "Қызғылт", "en": "pink"}},
+        {"id": "lilac", "hex": "#B9A3DD", "name": {"ru": "Сиреневая", "kk": "Ақшыл күлгін", "en": "lilac"}}
+      ]
+    },
+    {
+      "id": "orchid", "group": "main", "render": "orchid",
+      "name": {"ru": "Орхидея", "kk": "Орхидея", "en": "phalaenopsis orchid flower sprays"},
+      "note": {"ru": "Ветка фаленопсиса", "kk": "Фаленопсис бұтағы"},
+      "headCm": 11, "stemCm": 55, "price": 3500, "photo": "assets/flowers/orchid.jpg",
+      "colors": [
+        {"id": "white", "hex": "#FAF8F4", "name": {"ru": "Белая", "kk": "Ақ", "en": "white"}},
+        {"id": "pink", "hex": "#E05AA0", "name": {"ru": "Розовая", "kk": "Қызғылт", "en": "magenta pink"}},
+        {"id": "purple", "hex": "#9B4FB0", "name": {"ru": "Фиолетовая", "kk": "Күлгін", "en": "purple"}}
+      ]
+    },
+    {
+      "id": "iris", "group": "accent", "render": "iris",
+      "name": {"ru": "Ирис", "kk": "Құртқашаш", "en": "bearded irises"},
+      "note": {"ru": "Весенний, 9 см", "kk": "Көктемгі, 9 см"},
+      "headCm": 9, "stemCm": 55, "price": 1000, "photo": "assets/flowers/iris.jpg",
+      "colors": [
+        {"id": "blue", "hex": "#5544B8", "name": {"ru": "Синий", "kk": "Көк", "en": "violet blue"}},
+        {"id": "white", "hex": "#F6F4F0", "name": {"ru": "Белый", "kk": "Ақ", "en": "white"}},
+        {"id": "yellow", "hex": "#F3CC3C", "name": {"ru": "Жёлтый", "kk": "Сары", "en": "yellow"}}
+      ]
+    },
+    {
+      "id": "ranunculus", "group": "accent", "render": "ranunculus",
+      "name": {"ru": "Ранункулюс", "kk": "Сарғалдақ", "en": "double ranunculus with tightly layered petals"},
+      "note": {"ru": "Плотный многослойный бутон", "kk": "Тығыз көп қабатты гүл"},
+      "headCm": 6, "stemCm": 40, "price": 1500, "photo": "assets/flowers/ranunculus.jpg",
+      "colors": [
+        {"id": "white", "hex": "#F8F3EA", "name": {"ru": "Белый", "kk": "Ақ", "en": "white"}},
+        {"id": "pink", "hex": "#F4A2B9", "name": {"ru": "Розовый", "kk": "Қызғылт", "en": "pink"}},
+        {"id": "peach", "hex": "#F7B48C", "name": {"ru": "Персиковый", "kk": "Шабдалы", "en": "peach"}},
+        {"id": "red", "hex": "#C8182F", "name": {"ru": "Красный", "kk": "Қызыл", "en": "red"}},
+        {"id": "yellow", "hex": "#F5CF47", "name": {"ru": "Жёлтый", "kk": "Сары", "en": "yellow"}}
+      ]
+    },
+    {
+      "id": "eustoma", "group": "accent", "render": "eustoma",
+      "name": {"ru": "Эустома", "kk": "Эустома", "en": "lisianthus (eustoma) sprays with open blooms and buds"},
+      "note": {"ru": "Ветка с бутонами", "kk": "Бүршікті бұтақ"},
+      "headCm": 8, "stemCm": 60, "price": 1600, "photo": "assets/flowers/eustoma.jpg",
+      "colors": [
+        {"id": "white", "hex": "#F8F6F0", "name": {"ru": "Белая", "kk": "Ақ", "en": "white"}},
+        {"id": "lilac", "hex": "#C4A6DC", "name": {"ru": "Сиреневая", "kk": "Ақшыл күлгін", "en": "lilac"}},
+        {"id": "pink", "hex": "#F1A6C0", "name": {"ru": "Розовая", "kk": "Қызғылт", "en": "pink"}},
+        {"id": "purple", "hex": "#5E2C82", "name": {"ru": "Фиолетовая", "kk": "Күлгін", "en": "deep purple"}}
+      ]
+    },
+    {
+      "id": "alstroemeria", "group": "accent", "render": "alstroemeria",
+      "name": {"ru": "Альстромерия", "kk": "Альстромерия", "en": "alstroemeria (peruvian lily) clusters"},
+      "note": {"ru": "Соцветие из 4–5 цветков", "kk": "4–5 гүлден тұратын шоғыр"},
+      "headCm": 10, "stemCm": 60, "price": 1100, "photo": "assets/flowers/alstroemeria.jpg",
+      "colors": [
+        {"id": "pink", "hex": "#F19BB8", "name": {"ru": "Розовая", "kk": "Қызғылт", "en": "pink"}},
+        {"id": "white", "hex": "#F8F4EC", "name": {"ru": "Белая", "kk": "Ақ", "en": "white"}},
+        {"id": "orange", "hex": "#F59A3C", "name": {"ru": "Оранжевая", "kk": "Сарғылт", "en": "orange"}},
+        {"id": "lilac", "hex": "#C49BD8", "name": {"ru": "Сиреневая", "kk": "Ақшыл күлгін", "en": "lilac"}}
+      ]
+    },
+    {
+      "id": "gypsophila", "group": "filler", "render": "gypsophila",
+      "name": {"ru": "Гипсофила", "kk": "Гипсофила", "en": "gypsophila (baby's breath) sprays"},
+      "note": {"ru": "Облако мелких цветков", "kk": "Ұсақ гүлдер бұлты"},
+      "headCm": 14, "stemCm": 55, "price": 1400, "photo": "assets/flowers/gypsophila.jpg",
+      "colors": [
+        {"id": "white", "hex": "#FBFBF7", "name": {"ru": "Белая", "kk": "Ақ", "en": "white"}},
+        {"id": "pink", "hex": "#F5C3D2", "name": {"ru": "Розовая", "kk": "Қызғылт", "en": "dyed pink"}}
+      ]
+    },
+    {
+      "id": "calla", "group": "main", "render": "calla",
+      "name": {"ru": "Калла", "kk": "Калла", "en": "calla lilies"},
+      "note": {"ru": "Элегантная, 60 см", "kk": "Сәнді, 60 см"},
+      "headCm": 6, "stemCm": 60, "price": 2500, "photo": "assets/flowers/calla.jpg",
+      "colors": [
+        {"id": "white", "hex": "#FBF9F2", "name": {"ru": "Белая", "kk": "Ақ", "en": "white"}},
+        {"id": "yellow", "hex": "#F4CB3A", "name": {"ru": "Жёлтая", "kk": "Сары", "en": "yellow"}},
+        {"id": "burgundy", "hex": "#5C1430", "name": {"ru": "Бордовая", "kk": "Қою қызыл", "en": "dark burgundy"}},
+        {"id": "pink", "hex": "#EE8FB2", "name": {"ru": "Розовая", "kk": "Қызғылт", "en": "pink"}}
+      ]
+    },
+    {
+      "id": "anemone", "group": "accent", "render": "anemone",
+      "name": {"ru": "Анемона", "kk": "Желайдар", "en": "anemones with dark centers"},
+      "note": {"ru": "С тёмной серединкой", "kk": "Ортасы қара"},
+      "headCm": 7, "stemCm": 35, "price": 1400, "photo": "assets/flowers/anemone.jpg",
+      "colors": [
+        {"id": "white", "hex": "#F9F7F2", "center": "#1E1A2B", "name": {"ru": "Белая", "kk": "Ақ", "en": "white"}},
+        {"id": "red", "hex": "#CC1F2D", "center": "#1E1A2B", "name": {"ru": "Красная", "kk": "Қызыл", "en": "red"}},
+        {"id": "purple", "hex": "#5B3A8E", "center": "#1E1A2B", "name": {"ru": "Фиолетовая", "kk": "Күлгін", "en": "purple"}}
+      ]
+    },
+    {
+      "id": "eucalyptus", "group": "filler", "render": "eucalyptus",
+      "name": {"ru": "Эвкалипт", "kk": "Эвкалипт", "en": "silver dollar eucalyptus branches"},
+      "note": {"ru": "Зелень с круглыми листьями", "kk": "Дөңгелек жапырақты көк"},
+      "headCm": 15, "stemCm": 55, "price": 1200, "photo": "assets/flowers/eucalyptus.jpg",
+      "colors": [
+        {"id": "sage", "hex": "#8FA89A", "name": {"ru": "Серебристый", "kk": "Күміс түсті", "en": "silvery sage green"}}
+      ]
+    }
+  ],
+  "papers": [
+    {"id": "kraft", "texture": "kraft", "color": "#B98B5C", "ribbon": "#F3EBDD", "price": 700,
+     "name": {"ru": "Крафт", "kk": "Крафт", "en": "brown kraft paper"}},
+    {"id": "milk", "texture": "matte", "color": "#F3EEE4", "ribbon": "#B79E7E", "price": 900,
+     "name": {"ru": "Молочная матовая", "kk": "Сүттей күңгірт", "en": "matte milk-white florist paper"}},
+    {"id": "powder", "texture": "matte", "color": "#EFC6C4", "ribbon": "#B4566A", "price": 900,
+     "name": {"ru": "Пудровая матовая", "kk": "Ұнтақ қызғылт", "en": "matte powder-pink florist paper"}},
+    {"id": "cappuccino", "texture": "matte", "color": "#C7A68E", "ribbon": "#6B4635", "price": 900,
+     "name": {"ru": "Капучино", "kk": "Капучино", "en": "matte cappuccino-beige florist paper"}},
+    {"id": "sage", "texture": "matte", "color": "#A9B9A2", "ribbon": "#F2EEE4", "price": 900,
+     "name": {"ru": "Шалфей", "kk": "Шалфей", "en": "matte sage-green florist paper"}},
+    {"id": "lavender", "texture": "matte", "color": "#C8BEDD", "ribbon": "#5F4E86", "price": 900,
+     "name": {"ru": "Лавандовая", "kk": "Лаванда", "en": "matte lavender florist paper"}},
+    {"id": "bordeaux", "texture": "matte", "color": "#6C1D2E", "ribbon": "#F0D7D9", "price": 1000,
+     "name": {"ru": "Бордо", "kk": "Бордо", "en": "matte bordeaux-red florist paper"}},
+    {"id": "black", "texture": "matte", "color": "#262321", "ribbon": "#E6D3A8", "price": 1000,
+     "name": {"ru": "Чёрная матовая", "kk": "Қара күңгірт", "en": "matte black florist paper"}},
+    {"id": "newspaper", "texture": "newspaper", "color": "#ECE7DB", "ribbon": "#2A2725", "price": 1000,
+     "name": {"ru": "Газетная", "kk": "Газет қағазы", "en": "newsprint-pattern wrapping paper"}}
+  ],
+  "films": [
+    {"id": "clear", "style": "clear", "price": 400,
+     "name": {"ru": "Прозрачная", "kk": "Мөлдір", "en": "clear transparent cellophane"}},
+    {"id": "frosted", "style": "frosted", "price": 500,
+     "name": {"ru": "Матовая", "kk": "Күңгірт", "en": "frosted milky translucent film"}},
+    {"id": "holo", "style": "holo", "price": 700,
+     "name": {"ru": "Перламутровая", "kk": "Інжу түсті", "en": "iridescent pearlescent film"}}
+  ],
+  "bouquets": [
+    {"id": "classic-25", "price": 31000, "paper": "kraft", "film": "clear", "photo": null,
+     "name": {"ru": "Классика: 25 красных роз", "kk": "Классика: 25 қызыл раушан"},
+     "items": [{"flower": "rose", "color": "red", "qty": 25}]},
+    {"id": "roses-101", "price": 115000, "paper": "black", "film": null, "photo": null,
+     "name": {"ru": "101 роза", "kk": "101 раушан"},
+     "items": [{"flower": "rose", "color": "red", "qty": 101}]},
+    {"id": "tenderness", "price": 23500, "paper": "powder", "film": "frosted", "photo": null,
+     "name": {"ru": "Нежность", "kk": "Нәзіктік"},
+     "items": [{"flower": "rose", "color": "pink", "qty": 15}, {"flower": "gypsophila", "color": "white", "qty": 2}]},
+    {"id": "peony-cloud", "price": 29500, "paper": "milk", "film": "frosted", "photo": null,
+     "name": {"ru": "Пионовое облако", "kk": "Пион бұлты"},
+     "items": [{"flower": "peony", "color": "pink", "qty": 7}, {"flower": "eucalyptus", "color": "sage", "qty": 2}]},
+    {"id": "spring-tulips", "price": 13500, "paper": "sage", "film": "clear", "photo": null,
+     "name": {"ru": "Весенние тюльпаны", "kk": "Көктемгі қызғалдақтар"},
+     "items": [{"flower": "tulip", "color": "pink", "qty": 15}]},
+    {"id": "sunny", "price": 15500, "paper": "kraft", "film": null, "photo": null,
+     "name": {"ru": "Солнечный", "kk": "Шуақты"},
+     "items": [{"flower": "sunflower", "color": "yellow", "qty": 5}, {"flower": "chamomile", "color": "white", "qty": 5}]},
+    {"id": "summer-garden", "price": 27000, "paper": "lavender", "film": "holo", "photo": null,
+     "name": {"ru": "Летний сад", "kk": "Жазғы бақ"},
+     "items": [{"flower": "hydrangea", "color": "blue", "qty": 1}, {"flower": "eustoma", "color": "white", "qty": 3}, {"flower": "ranunculus", "color": "pink", "qty": 5}, {"flower": "eucalyptus", "color": "sage", "qty": 2}]},
+    {"id": "callas", "price": 25000, "paper": "black", "film": "clear", "photo": null,
+     "name": {"ru": "Белые каллы", "kk": "Ақ каллалар"},
+     "items": [{"flower": "calla", "color": "white", "qty": 9}]},
+    {"id": "field", "price": 11500, "paper": "newspaper", "film": null, "photo": null,
+     "name": {"ru": "Ромашковое поле", "kk": "Түймедақ даласы"},
+     "items": [{"flower": "chamomile", "color": "white", "qty": 9}]},
+    {"id": "gerbera-mix", "price": 13000, "paper": "cappuccino", "film": "clear", "photo": null,
+     "name": {"ru": "Яркие герберы", "kk": "Жарқын герберлер"},
+     "items": [{"flower": "gerbera", "color": "orange", "qty": 5}, {"flower": "gerbera", "color": "pink", "qty": 4}]}
+  ]
+}

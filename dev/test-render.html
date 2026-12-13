@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><title>render test</title>
+<style>body{font:13px system-ui;background:#F3F5F1;margin:16px}.g{display:grid;grid-template-columns:repeat(10,1fr);gap:8px}.g div{background:#fff;padding:6px;text-align:center}.b{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}.b div{background:#fff;height:340px;display:flex;flex-direction:column}.b svg{flex:1;min-height:0}</style>
+</head><body><div class="g" id="g"></div><div class="b" id="b"></div>
+<script src="../dist/bouquet-builder.js"></script>
+<script>
+const I = BouquetBuilder._internal;
+const cat = I.normalizeCatalog(I.DEFAULT_CATALOG, '../');
+const g = document.getElementById('g');
+cat.flowers.forEach(f => f.colors.slice(0,1).forEach(c => { g.innerHTML += `<div>${I.flowerIconSVG(f,c,90)}<br>${f.id}</div>`; }));
+const b = document.getElementById('b');
+const tests = cat.bouquets.map(x => ({items:x.items, paper:x.paper, film:x.film, label:x.id}));
+tests.push({items:[{flower:'rose',color:'white',qty:1}], paper:'kraft', film:null, label:'1 rose'});
+tests.push({items:[{flower:'lily',color:'pink',qty:3},{flower:'iris',color:'blue',qty:5},{flower:'alstroemeria',color:'orange',qty:3},{flower:'orchid',color:'pink',qty:2},{flower:'anemone',color:'white',qty:5},{flower:'carnation',color:'red',qty:5}], paper:'bordeaux', film:'clear', label:'mix'});
+tests.forEach(t => { const r = I.bouquetSVG(t, cat); b.innerHTML += `<div>${r.svg}<small>${t.label} ${r.dims.width}x${r.dims.height}</small></div>`; });
+</script></body></html>

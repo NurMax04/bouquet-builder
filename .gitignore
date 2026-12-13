@@ -1,0 +1,9 @@
+# исходники генераций ChatGPT (большие PNG, ~47 МБ)
+_gen/
+# собирается командой python build.py
+wordpress/bouquet-builder/dist/
+wordpress/bouquet-builder.zip
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

@@ -1,0 +1,122 @@
+{
+  "rose": {
+    "file": "Red rose with black background.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Red_rose_with_black_background.jpg",
+    "author": "Laitche",
+    "license": "CC BY-SA 4.0"
+  },
+  "spray-rose": {
+    "file": "Rosa_Friesia.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Rosa_Friesia.jpg",
+    "author": "Anna reg",
+    "license": "CC BY-SA 3.0"
+  },
+  "peony": {
+    "file": "Lactiflora1b.UME.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lactiflora1b.UME.jpg",
+    "author": "Ulf Eliasson",
+    "license": "CC BY-SA 3.0"
+  },
+  "tulip": {
+    "file": "Red Strips Tulips (257149059).jpeg",
+    "source": "https://commons.wikimedia.org/wiki/File:Red_Strips_Tulips_(257149059).jpeg",
+    "author": "Igal Marcelo Zimmt",
+    "license": "CC BY 3.0"
+  },
+  "chrysanthemum": {
+    "file": "Chrysanthemumclose.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Chrysanthemumclose.jpg",
+    "author": "WXchaser",
+    "license": "CC BY-SA 4.0"
+  },
+  "gerbera": {
+    "file": "Unidentified_Gerbera.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Unidentified_Gerbera.jpg",
+    "author": "Dmitry Makeev",
+    "license": "CC BY-SA 4.0"
+  },
+  "chamomile": {
+    "file": "Matricaria_February_2008-1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Matricaria_February_2008-1.jpg",
+    "author": "Alvesgaspar",
+    "license": "CC BY-SA 3.0"
+  },
+  "sunflower": {
+    "file": "Sunflower_sky_backdrop.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sunflower_sky_backdrop.jpg",
+    "author": "Fir0002",
+    "license": "GFDL 1.2"
+  },
+  "lily": {
+    "file": "Lilium_candidum_1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lilium_candidum_1.jpg",
+    "author": "Stan Shebs",
+    "license": "CC BY-SA 3.0"
+  },
+  "carnation": {
+    "file": "W_carnation4051.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:W_carnation4051.jpg",
+    "author": "草花写真館",
+    "license": "CC BY-SA 3.0"
+  },
+  "hydrangea": {
+    "file": "Hydrangea macrophylla-xavier cottage-yercaud-salem-India.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Hydrangea_macrophylla-xavier_cottage-yercaud-salem-India.JPG",
+    "author": "Yercaud-elango",
+    "license": "CC BY-SA 4.0"
+  },
+  "orchid": {
+    "file": "Phalaenopsis (aka).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Phalaenopsis_(aka).jpg",
+    "author": "André Karwath aka Aka",
+    "license": "CC BY-SA 2.5"
+  },
+  "iris": {
+    "file": "Iris_Germanica_2012-2.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Iris_Germanica_2012-2.jpg",
+    "author": "User:GinoMM",
+    "license": "CC BY-SA 3.0"
+  },
+  "ranunculus": {
+    "file": "Renoncule a FR 2013.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Renoncule_a_FR_2013.jpg",
+    "author": "JLPC",
+    "license": "CC BY-SA 3.0"
+  },
+  "eustoma": {
+    "file": "Lisianthus_2025.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lisianthus_2025.jpg",
+    "author": "Wasir kasab",
+    "license": "CC BY 4.0"
+  },
+  "alstroemeria": {
+    "file": "Alstroemeria_aurantiaca.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Alstroemeria_aurantiaca.jpg",
+    "author": "JJ Harrison (https://www.jjharrison.com.au/)",
+    "license": "CC BY-SA 3.0"
+  },
+  "gypsophila": {
+    "file": "Gypsophila_paniculata_sl17.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Gypsophila_paniculata_sl17.jpg",
+    "author": "Stefan.lefnaer",
+    "license": "CC BY-SA 4.0"
+  },
+  "calla": {
+    "file": "Zantedeschia_aethiopica_-1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Zantedeschia_aethiopica_-1.jpg",
+    "author": "Eric Hunt",
+    "license": "CC BY-SA 2.5"
+  },
+  "anemone": {
+    "file": "Anemone-coronaria-2016-Zachi-Evenor.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Anemone-coronaria-2016-Zachi-Evenor.jpg",
+    "author": "Zachi Evenor",
+    "license": "CC BY 2.0"
+  },
+  "eucalyptus": {
+    "file": "Eucalyptus cinerea 3zz.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Eucalyptus_cinerea_3zz.jpg",
+    "author": "Photo by David J. Stang",
+    "license": "CC BY-SA 4.0"
+  }
+}

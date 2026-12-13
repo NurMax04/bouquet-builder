@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Конструктор букетов</title>
+  <meta name="description" content="Соберите букет сами: выберите цветы, упаковку и примерьте его на фигуре человека перед заказом.">
+  <style>
+    html, body { margin: 0; background: #E7EEE9; }
+    .page { max-width: 1320px; margin: 0 auto; padding: 16px; }
+    @media (max-width: 600px) { .page { padding: 0; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div id="bouquet-builder"></div>
+  </div>
+  <script src="dist/bouquet-builder.js"></script>
+  <script>
+    BouquetBuilder.mount('#bouquet-builder', {
+      shopName: 'Цветочная мастерская',
+      lang: 'ru',
+      whatsapp: '77000000000',          // номер магазина для заказов в WhatsApp
+      debug: true,                       // показывать промпт для нейросети
+      // supabase: { url: 'https://xxxx.supabase.co', anonKey: 'eyJ...' },
+      // ai: { endpoint: 'https://xxxx.supabase.co/functions/v1/generate-bouquet' },
+      onOrder: function (order) { console.log('Новый заказ', order); }
+    });
+  </script>
+</body>
+</html>
