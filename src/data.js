@@ -25,7 +25,7 @@ function normalizeCatalog(raw, assetsBase) {
       price: +f.price || 0,
       photo: resolveUrl(f.photo, assetsBase),
       colors: (f.colors && f.colors.length ? f.colors : [{ id: 'default', hex: '#E35D84', name: { ru: 'Стандарт' } }])
-        .map((c) => ({ ...c, sprite: resolveUrl(c.sprite, assetsBase) })),
+        .map((c) => ({ ...c, sprite: resolveUrl(c.sprite, assetsBase), thumb: resolveUrl(c.thumb, assetsBase) })),
     })),
     papers: (raw.papers || []).map((p) => ({ ...p, price: +p.price || 0, img: resolveUrl(p.img, assetsBase) })),
     ribbonImg: resolveUrl(raw.ribbonImg, assetsBase),

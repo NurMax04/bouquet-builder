@@ -106,6 +106,8 @@ class BouquetApp {
       if (cur && ol.scrollWidth > ol.clientWidth) ol.scrollLeft = cur.parentNode.offsetLeft - ol.clientWidth / 2 + cur.offsetWidth / 2;
     }
     if (want('panel')) this.regions.panel.innerHTML = this.renderPanel();
+    const prev = (sel) => { const i = this.el.querySelector(sel); return i ? i.getAttribute('src') : null; };
+    this._prevMain = prev('img.bb-main'); this._prevMini = prev('img.bb-mini'); this._prevTry = prev('img.bb-try');
     if (want('stage')) this.regions.stage.innerHTML = this.renderStage();
     if (want('bar')) this.regions.bar.innerHTML = this.renderBar();
     if (want('foot')) this.regions.foot.innerHTML = this.renderFoot();
@@ -137,13 +139,14 @@ class BouquetApp {
     else if (q > 0) items.push({ flower: f, color: c, qty: q });
     items = items.filter((i) => i.qty > 0);
     this.state.ai = null;
-    this.set({ items, catalogId: null }, ['head', 'panel', 'stage', 'bar']);
-    this.pulse();
+    Object.assign(this.state, { items, catalogId: null });
+    this.save();
+    this.keepFocus(() => {
+      if (this.state.step === 0) this.patchFlower(f); else this.render(['panel']);
+      this.render(['head', 'stage', 'bar']);
+    });
   }
-  pulse() {
-    const cv = this.el.querySelector('.bb-canvas');
-    if (cv) { cv.classList.remove('settle'); void cv.offsetWidth; cv.classList.add('settle'); }
-  }
+  pulse() {}
   pickColor(f) {
     const p = this.state.pick[f];
     const fl = this.cat.flowerMap[f];
@@ -157,6 +160,46 @@ class BouquetApp {
     return fl.colors.length > 1 ? `${this.L(fl.name)}, ${this.L(col.name).toLowerCase()}` : this.L(fl.name);
   }
 
+  /* ---- отрисовка в картинку (кэш) ---- */
+  bqKey(sel) { return 'b|' + compKey(sel.items) + '|' + (sel.paper || '') + '|' + (sel.film || ''); }
+  personKey(p) { return [p.gender, p.height, p.build].join('|'); }
+  /* <img>, которая получит готовую картинку, как только она отрисуется. placeholder — что показывать пока */
+  rimg(key, build, cls, placeholder, fallback) {
+    if (RC.failed) return fallback ? fallback() : build();
+    const u = rcSync(key);
+    if (!u) rcGet(key, build).then((url) => this.fillImg(key, url)).catch(() => this.render());
+    const src = u || placeholder;
+    return `<img class="bb-r ${cls || ''}" data-rk="${esc(key)}" alt="" decoding="async"${src ? ` src="${src}"` : ''}>`;
+  }
+  fillImg(key, url) {
+    if (!this.el) return;
+    this.el.querySelectorAll('img[data-rk]').forEach((i) => { if (i.dataset.rk === key && i.getAttribute('src') !== url) i.src = url; });
+  }
+  bouquetImg(sel, cls, placeholder, opts) {
+    const key = this.bqKey(sel) + (opts && opts.mini ? '|mini' : '');
+    return this.rimg(key, () => bouquetSVG(sel, this.cat, { pad: opts && opts.mini ? 1 : 4, noShadow: !!(opts && opts.mini) }).svg, cls, placeholder,
+      () => bouquetSVG(sel, this.cat, { pad: opts && opts.mini ? 1 : 4, noShadow: !!(opts && opts.mini) }).svg);
+  }
+  dimsOf(sel) { return rcMemo('d|' + this.bqKey(sel), () => buildBouquet(sel, this.cat, 'd').dims); }
+  /* Точечное обновление строки цветка — без перерисовки всего списка (фото не мигают) */
+  patchFlower(fid) {
+    const li = this.regions.panel.querySelector(`li[data-row="${fid}"]`);
+    if (!li || this.state.step !== 0) { this.render(['panel']); return; }
+    const tmp = document.createElement('ul');
+    tmp.innerHTML = this.flowerRow(this.cat.flowerMap[fid]);
+    const nli = tmp.firstElementChild;
+    const op = li.querySelector('.bb-photo'), np = nli.querySelector('.bb-photo');
+    if (op && np && op.getAttribute('src') === np.getAttribute('src')) np.replaceWith(op);
+    li.replaceWith(nli);
+    const fl = this.regions.panel.querySelector('.bb-filters');
+    if (fl) fl.outerHTML = this.filtersHTML();
+  }
+  keepFocus(fn) {
+    const fk = this.root.activeElement && this.root.activeElement.getAttribute && this.root.activeElement.getAttribute('data-fk');
+    fn();
+    if (fk) { const n = this.el.querySelector(`[data-fk="${fk}"]`); if (n) n.focus({ preventScroll: true }); }
+  }
+
   /* ---- события ---- */
   onClick(e) {
     const b = e.target.closest('[data-act]');
@@ -168,7 +211,7 @@ class BouquetApp {
       case 'prev': this.goStep(this.state.step - 1); break;
       case 'lang': this.set({ lang: d.v }); break;
       case 'filter': this.set({ filter: d.v }, ['panel']); break;
-      case 'color': this.set({ pick: { ...this.state.pick, [d.f]: d.c } }, ['panel']); break;
+      case 'color': this.state.pick = { ...this.state.pick, [d.f]: d.c }; this.save(); this.keepFocus(() => this.patchFlower(d.f)); break;
       case 'inc': this.setQty(d.f, d.c, this.qtyOf(d.f, d.c) + 1); break;
       case 'dec': this.setQty(d.f, d.c, this.qtyOf(d.f, d.c) - 1); break;
       case 'preset': this.setQty(d.f, d.c, +d.q); break;
@@ -203,8 +246,8 @@ class BouquetApp {
       this.state.person.height = +n.value;
       const out = this.el.querySelector('[data-out="height"]');
       if (out) out.innerHTML = `${n.value}<small>${esc(this.t('cm'))}</small>`;
-      cancelAnimationFrame(this._raf);
-      this._raf = requestAnimationFrame(() => this.render(['stage']));
+      clearTimeout(this._hT);
+      this._hT = setTimeout(() => this.render(['stage']), 90);
     } else if (n.form && n.form.dataset.form === 'order' && n.name in this.state.customer) {
       this.state.customer[n.name] = n.value;
       if (this.state.errors[n.name]) { delete this.state.errors[n.name]; n.removeAttribute('aria-invalid'); }
@@ -337,14 +380,19 @@ class BouquetApp {
 
   panelFlowers() {
     const st = this.state, cat = this.cat;
+    const rows = cat.flowers.filter((f) => st.filter === 'all' || f.group === st.filter).map((f) => this.flowerRow(f)).join('');
+    return `<div class="bb-intro"><h2>${esc(this.t('flowersTitle'))}</h2><p>${esc(this.t('flowersHint'))}</p></div>
+      ${this.filtersHTML()}<ul class="bb-flowers">${rows}</ul>`;
+  }
+
+  filtersHTML() {
+    const st = this.state, cat = this.cat;
     const filters = [['all', 'filterAll'], ['main', 'filterMain'], ['accent', 'filterAccent'], ['filler', 'filterFiller']]
       .filter(([v]) => v === 'all' || cat.flowers.some((f) => f.group === v))
       .map(([v, k]) => `<button type="button" class="bb-chip" data-act="filter" data-v="${v}" data-fk="flt${v}" aria-pressed="${st.filter === v}">${esc(this.t(k))}</button>`).join('');
-    const rows = cat.flowers.filter((f) => st.filter === 'all' || f.group === st.filter).map((f) => this.flowerRow(f)).join('');
     const n = stemsCount(st.items, cat, true);
     const reset = n ? `<button type="button" class="bb-reset" data-act="clear" data-fk="reset">${esc(this.t('resetCart', { n }))}</button>` : '';
-    return `<div class="bb-intro"><h2>${esc(this.t('flowersTitle'))}</h2><p>${esc(this.t('flowersHint'))}</p></div>
-      <div class="bb-filters">${filters}${reset}</div><ul class="bb-flowers">${rows}</ul>`;
+    return `<div class="bb-filters">${filters}${reset}</div>`;
   }
 
   flowerRow(f) {
@@ -359,13 +407,13 @@ class BouquetApp {
       return `<button type="button" class="bb-sw" style="--c:${c.hex}" data-act="color" data-f="${f.id}" data-c="${c.id}" data-fk="sw-${f.id}-${c.id}" aria-pressed="${c.id === cid}" title="${esc(this.L(c.name))}" aria-label="${esc(this.L(c.name))}${cq ? ', ' + cq : ''}"><span class="dot"></span>${cq ? `<span class="cnt">${cq}</span>` : ''}</button>`;
     }).join('');
     const photo = col.sprite
-      ? `<img class="bb-photo sprite" src="${esc(col.sprite)}" alt="" loading="lazy">`
+      ? `<img class="bb-photo sprite" src="${esc(col.thumb || col.sprite)}" alt="" loading="lazy" decoding="async" width="64" height="64">`
       : f.photo
       ? `<img class="bb-photo" src="${esc(f.photo)}" alt="" loading="lazy" ${f.photoCredit ? `title="${esc(f.photoCredit)}"` : ''}>`
       : `<span class="bb-photo-svg">${flowerIconSVG(f, col, 54)}</span>`;
     const presets = (f.group === 'main' ? PRESETS_MAIN : PRESETS_SMALL).map((n) =>
       `<button type="button" data-act="preset" data-f="${f.id}" data-c="${cid}" data-q="${n}" data-fk="pr-${f.id}-${n}" aria-pressed="${q === n}">${n}</button>`).join('');
-    return `<li class="bb-row ${totalF ? 'has' : ''}">
+    return `<li class="bb-row ${totalF ? 'has' : ''}" data-row="${f.id}">
       ${photo}
       <div><div class="bb-row-top"><h3>${esc(name)}</h3><span class="bb-price">${this.money(f.price)} <small>${esc(this.t('perStem'))}</small></span></div>
       <p class="bb-note">${esc(this.L(f.note))}</p></div>
@@ -390,8 +438,8 @@ class BouquetApp {
   }
 
   bouquetPic(b) {
-    if (b.photo) return `<img src="${esc(b.photo)}" alt="">`;
-    return bouquetSVG({ items: b.items, paper: b.paper, film: b.film }, this.cat, { pad: 2, noShadow: true }).svg;
+    if (b.photo) return `<img src="${esc(b.photo)}" alt="" loading="lazy">`;
+    return this.bouquetImg({ items: b.items, paper: b.paper, film: b.film }, 'bb-pic', null, { mini: true });
   }
   compText(items) {
     return items.map((i) => `${this.flowerLabel(i.flower, i.color)} × ${i.qty}`).join(', ');
@@ -429,7 +477,7 @@ class BouquetApp {
   aiBlock() {
     const ai = this.state.ai;
     const enabled = !!(this.config.ai && (this.config.ai.endpoint || typeof this.config.ai.generate === 'function'));
-    const dims = buildBouquet(this.sel, this.cat, 'ai').dims;
+    const dims = this.dimsOf(this.sel);
     let body = `<h3>${esc(this.t('aiTitle'))}</h3><p>${esc(this.t('aiText'))}</p>`;
     if (!enabled) body += `<p><b>${esc(this.t('aiSoon'))}</b></p>`;
     else if (ai && ai.status === 'busy') body += `<p aria-live="polite">${esc(this.t('aiWorking'))}</p>`;
@@ -446,8 +494,9 @@ class BouquetApp {
   panelTry() {
     const p = this.state.person;
     const seg = (act, opts, cur) => `<div class="bb-seg" role="group">${opts.map(([v, l]) => `<button type="button" data-act="${act}" data-v="${v}" data-fk="${act}-${v}" aria-pressed="${cur === v}">${esc(l)}</button>`).join('')}</div>`;
-    const box = mannequinBox(p, this.sel, this.cat);
-    const poses = POSES.map((po) => `<button type="button" class="bb-pose" data-act="pose" data-v="${po}" data-fk="pose-${po}" aria-pressed="${p.pose === po}"><span class="pv">${mannequinSVG({ ...p, pose: po }, this.sel, this.cat, { box, mini: true })}</span>${esc(this.t('poses')[po])}</button>`).join('');
+    const sel = this.sel, base = 'mt|' + this.bqKey(sel) + '|' + this.personKey(p);
+    const box = rcMemo('box|' + base, () => mannequinBox(p, sel, this.cat));
+    const poses = POSES.map((po) => `<button type="button" class="bb-pose" data-act="pose" data-v="${po}" data-fk="pose-${po}" aria-pressed="${p.pose === po}"><span class="pv">${this.rimg(base + '|' + po, () => mannequinSVG({ ...p, pose: po }, sel, this.cat, { box, mini: true }), 'bb-thumb')}</span>${esc(this.t('poses')[po])}</button>`).join('');
     const minH = p.gender === 'm' ? 150 : 140, maxH = p.gender === 'm' ? 205 : 195;
     return `<div class="bb-intro"><h2>${esc(this.t('tryTitle'))}</h2><p>${esc(this.t('tryHint'))}</p></div>
       <div class="bb-field">${seg('gender', [['f', this.t('woman')], ['m', this.t('man')]], p.gender)}</div>
@@ -492,9 +541,10 @@ class BouquetApp {
     const empty = !sel.items.length;
     if (st.step === 3 && !empty) {
       const p = st.person;
-      const box = mannequinBox(p, sel, cat, [p.pose || 'front']);
-      const svg = mannequinSVG(p, sel, cat, { label: this.t('tryTitle'), box });
-      const dims = buildBouquet(sel, cat, 'd').dims;
+      const key = 'm|' + this.bqKey(sel) + '|' + this.personKey(p) + '|' + (p.pose || 'front');
+      const box = rcMemo('box|' + key, () => mannequinBox(p, sel, cat, [p.pose || 'front']));
+      const svg = this.rimg(key, () => mannequinSVG(p, sel, cat, { label: this.t('tryTitle'), box }), 'bb-try', this._prevTry);
+      const dims = this.dimsOf(sel);
       const ar = `${f1(box.x1 - box.x0)} / ${f1(box.y1 - box.y0)}`;
       return `<div class="bb-stage-in"><div class="bb-canvas try"><div class="bb-fit" style="aspect-ratio:${ar}">${svg}</div></div>
         <p class="bb-tryinfo">${esc(this.t('tryInfo', { w: dims.width, h: dims.height, H: p.height }))}</p>
@@ -504,9 +554,9 @@ class BouquetApp {
     if (empty) {
       canvas = `<div class="bb-empty"><svg viewBox="-30 -40 60 70" aria-hidden="true"><path d="M-2.5,1Q-16,-14 -14,-30Q0,-36 14,-30Q16,-14 2.5,1Z" fill="none" stroke="#9DB4A5" stroke-width=".8" stroke-dasharray="2 1.6"/><path d="M0,1L-3,26M0,1L0,27M0,1L3,26" stroke="#9DB4A5" stroke-width=".8"/></svg><p>${esc(this.t('emptyStage'))}</p></div>`;
     } else {
-      const r = bouquetSVG(sel, cat, { label: this.compText(sel.items) });
+      const dims = this.dimsOf(sel);
       const bq = st.catalogId ? cat.bouquets.find((b) => b.id === st.catalogId) : null;
-      canvas = r.svg + `<div class="bb-dims">${esc(this.t('sizeLabel'))}: <b>${esc(this.t('size', { w: r.dims.width, h: r.dims.height }))}</b></div>` + (bq ? `<div class="bb-badge">${esc(this.L(bq.name))}</div>` : '');
+      canvas = this.bouquetImg(sel, 'bb-main', this._prevMain) + `<div class="bb-dims">${esc(this.t('sizeLabel'))}: <b>${esc(this.t('size', { w: dims.width, h: dims.height }))}</b></div>` + (bq ? `<div class="bb-badge">${esc(this.L(bq.name))}</div>` : '');
     }
     return `<div class="bb-stage-in"><div class="bb-canvas">${canvas}</div>${this.oddHTML()}${this.receiptHTML()}${this.navHTML()}</div>`;
   }
@@ -552,7 +602,7 @@ class BouquetApp {
     const n = stemsCount(st.items, this.cat, true);
     const pr = priceOf(sel, this.cat);
     const bq = st.catalogId ? this.cat.bouquets.find((b) => b.id === st.catalogId) : null;
-    const mini = n ? `<span class="mini">${bouquetSVG(sel, this.cat, { pad: 1, noShadow: true }).svg}</span>` : '';
+    const mini = n ? `<span class="mini">${this.bouquetImg(sel, 'bb-mini', this._prevMini, { mini: true })}</span>` : '';
     const next = st.step < 4 ? `<button type="button" class="bb-btn" data-act="next" ${n ? '' : 'disabled'}>${esc(this.t('next')[st.step])}</button>` : '';
     return `${mini}<span class="sum"><b>${this.money(bq ? bq.price : pr.total)}</b><small>${esc(this.t('stems', { n }))}</small></span>${next}`;
   }

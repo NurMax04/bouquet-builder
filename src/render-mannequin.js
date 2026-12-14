@@ -180,7 +180,7 @@ function mannequinSVG(person, sel, cat, opts = {}) {
   // линейка роста
   if (!opts.mini) {
     const rx = box.x0 + 12;
-    s += `<g class="ruler" font-size="${f1(Math.max(3.2, H * 0.022))}" fill="#6B7A71">`;
+    s += `<g class="ruler" font-family="Arial, Helvetica, sans-serif" font-size="${f1(Math.max(3.2, H * 0.022))}" fill="#6B7A71">`;
     s += `<line x1="${f1(rx)}" y1="0" x2="${f1(rx)}" y2="${f1(-Math.ceil((H + 5) / 10) * 10)}" stroke="#A9B8AE" stroke-width=".3"/>`;
     for (let c = 0; c <= H + 5; c += 10) {
       const big = c % 50 === 0;

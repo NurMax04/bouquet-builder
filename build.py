@@ -8,6 +8,7 @@
 """
 import json
 import os
+import re
 import shutil
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -16,9 +17,9 @@ DIST = os.path.join(ROOT, "dist")
 ORDER = [
     "util.js", "i18n.js", "data.js", "core.js",
     "render-flowers.js", "render-bouquet.js", "render-mannequin.js",
-    "ui.js", "main.js",
+    "render-cache.js", "ui.js", "main.js",
 ]
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 
 def read(p):
@@ -49,6 +50,14 @@ def build_js():
             sp = f"assets/sprites/{f['id']}-{c['id']}.webp"
             if os.path.exists(os.path.join(ROOT, sp)):
                 c["sprite"] = sp
+                th = f"assets/thumbs/{f['id']}-{c['id']}.webp"
+                tp = os.path.join(ROOT, th)
+                if not os.path.exists(tp) or os.path.getmtime(tp) < os.path.getmtime(os.path.join(ROOT, sp)):
+                    from PIL import Image as _I
+                    os.makedirs(os.path.dirname(tp), exist_ok=True)
+                    im = _I.open(os.path.join(ROOT, sp)); im.thumbnail((128, 128), _I.LANCZOS)
+                    im.save(tp, "WEBP", quality=82, method=6)
+                c["thumb"] = th
     for p_ in catalog["papers"]:
         tp = f"assets/papers/{p_['id']}.webp"
         if os.path.exists(os.path.join(ROOT, tp)):
@@ -150,8 +159,20 @@ def build_wordpress():
     shutil.make_archive(base, "zip", os.path.join(ROOT, "wordpress"), "bouquet-builder")
 
 
+def stamp_pages():
+    """Ставит ?v=<хэш сборки> в ссылки на виджет, чтобы браузеры не держали старую версию."""
+    import hashlib
+    h = hashlib.md5(open(os.path.join(DIST, "bouquet-builder.js"), "rb").read()).hexdigest()[:8]
+    for name in ("index.html", "embed-example.html"):
+        p = os.path.join(ROOT, name)
+        t = open(p, encoding="utf-8").read()
+        t = re.sub(r'dist/bouquet-builder\.js(\?v=[0-9a-f]+)?', f"dist/bouquet-builder.js?v={h}", t)
+        open(p, "w", encoding="utf-8").write(t)
+
+
 if __name__ == "__main__":
     js = build_js()
+    stamp_pages()
     copy_assets()
     build_seed()
     build_wordpress()
