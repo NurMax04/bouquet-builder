@@ -355,7 +355,10 @@ function normalizeCatalog(raw, assetsBase) {
 
 /* ---- Supabase (REST, без SDK) ---- */
 function sbHeaders(sb) {
-  return { apikey: sb.anonKey, Authorization: 'Bearer ' + sb.anonKey, 'Content-Type': 'application/json' };
+  const h = { apikey: sb.anonKey, 'Content-Type': 'application/json' };
+  // старый anon-ключ (JWT) идёт и в Authorization; новый sb_publishable_ — только в apikey
+  if (/^eyJ/.test(sb.anonKey)) h.Authorization = 'Bearer ' + sb.anonKey;
+  return h;
 }
 async function sbGet(sb, path) {
   const r = await fetch(sb.url.replace(/\/$/, '') + '/rest/v1/' + path, { headers: sbHeaders(sb) });
@@ -381,7 +384,7 @@ async function loadFromSupabase(sb) {
       id: f.id, group: f.grp, render: f.render, name: names(f, 'name'), note: names(f, 'note'),
       headCm: f.head_cm, stemCm: f.stem_cm, price: f.price, photo: f.photo_url,
       colors: (f.flower_colors || []).filter((c) => c.active !== false).sort((a, b) => (a.sort || 0) - (b.sort || 0))
-        .map((c) => ({ id: c.color_key, hex: c.hex, center: c.center_hex || undefined, sprite: c.sprite_url || null, name: names(c, 'name') })),
+        .map((c) => ({ id: c.color_key, hex: c.hex, center: c.center_hex || undefined, sprite: c.sprite_url || null, thumb: c.sprite_url ? c.sprite_url.replace('/sprites/', '/thumbs/') : null, name: names(c, 'name') })),
     })),
     papers: papers.map((p) => ({ id: p.id, texture: p.texture, color: p.color, ribbon: p.ribbon, price: p.price, img: p.texture_url || null, name: names(p, 'name') })),
     ribbonImg: DEFAULT_CATALOG.ribbonImg, ribbonKnot: DEFAULT_CATALOG.ribbonKnot, ribbonAspect: DEFAULT_CATALOG.ribbonAspect, mannequins: DEFAULT_CATALOG.mannequins,
