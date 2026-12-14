@@ -191,6 +191,13 @@ create policy "read settings" on shop_settings for select to anon, authenticated
 drop policy if exists "create order" on orders;
 create policy "create order" on orders for insert to anon, authenticated with check (true);
 
+-- Явные права для Data API (если в проекте выключено «Grant API access automatically»)
+grant usage on schema public to anon, authenticated;
+grant select on flowers, flower_colors, papers, films, bouquets, bouquet_items, shop_settings
+  to anon, authenticated;
+grant insert on orders to anon, authenticated;
+grant usage, select on all sequences in schema public to anon, authenticated;
+
 -- Хранилище для фото (Storage → bucket 'bouquet'), публичное чтение:
 insert into storage.buckets (id, name, public) values ('bouquet', 'bouquet', true)
   on conflict (id) do nothing;
