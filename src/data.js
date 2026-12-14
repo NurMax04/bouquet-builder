@@ -57,7 +57,10 @@ function sbHeaders(sb) {
   return h;
 }
 async function sbGet(sb, path) {
-  const r = await fetch(sb.url.replace(/\/$/, '') + '/rest/v1/' + path, { headers: sbHeaders(sb) });
+  const opts = { headers: sbHeaders(sb) };
+  // приостановленная база может не отвечать — не ждём дольше 6 секунд
+  if (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) opts.signal = AbortSignal.timeout(6000);
+  const r = await fetch(sb.url.replace(/\/$/, '') + '/rest/v1/' + path, opts);
   if (!r.ok) throw new Error('Supabase ' + r.status + ': ' + (await r.text()));
   return r.json();
 }
@@ -95,7 +98,15 @@ async function loadFromSupabase(sb) {
 async function loadCatalog(config) {
   let raw;
   if (config.catalog) raw = config.catalog;
-  else if (config.supabase && config.supabase.url && config.supabase.anonKey) raw = await loadFromSupabase(config.supabase);
+  else if (config.supabase && config.supabase.url && config.supabase.anonKey) {
+    try {
+      raw = await loadFromSupabase(config.supabase);
+      if (!raw.flowers.length) throw new Error('empty catalog');
+    } catch (e) {
+      console.warn('BouquetBuilder: база недоступна, показан встроенный каталог.', e);
+      raw = DEFAULT_CATALOG;
+    }
+  }
   else if (config.catalogUrl) {
     const r = await fetch(config.catalogUrl);
     if (!r.ok) throw new Error('catalog ' + r.status);

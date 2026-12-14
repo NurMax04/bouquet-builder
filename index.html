@@ -15,13 +15,13 @@
   <div class="page">
     <div id="bouquet-builder"></div>
   </div>
-  <script src="dist/bouquet-builder.js?v=54e6c6f7"></script>
+  <script src="dist/bouquet-builder.js?v=28500e20"></script>
   <script>
     BouquetBuilder.mount('#bouquet-builder', {
       shopName: 'Цветочная мастерская',
       lang: 'ru',
-      whatsapp: '77000000000',          // номер магазина для заказов в WhatsApp
-      debug: true,                       // показывать промпт для нейросети
+      // whatsapp: '7XXXXXXXXXX',        // номер магазина: включает кнопку «Написать в WhatsApp»
+      debug: false,                      // true — показывать промпт для нейросети
       supabase: { url: 'https://jzcajesoyewfzldusexo.supabase.co', anonKey: 'sb_publishable_AYq40vfEv11x4Ka1h5o4Uw_jjvOR19G' }, // публичный ключ, безопасен при RLS
       // ai: { endpoint: 'https://xxxx.supabase.co/functions/v1/generate-bouquet' },
       onOrder: function (order) { console.log('Новый заказ', order); }

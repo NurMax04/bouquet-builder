@@ -344,6 +344,7 @@ class BouquetApp {
       this.state.order = { status: 'done', data, saved: res.saved };
     } catch (err) {
       this.state.order = { status: 'error', data, msg: err.message };
+      this.state.order.tooMany = /too_many_orders/.test(err.message);
     }
     this.render(['panel']);
   }
@@ -544,7 +545,7 @@ class BouquetApp {
         <label>${esc(this.t('card'))}<textarea name="card" placeholder="${esc(this.t('cardPh'))}">${esc(c.card)}</textarea></label>
         <label>${esc(this.t('comment'))}<textarea name="comment">${esc(c.comment)}</textarea></label>
         ${er.flowers ? `<p class="bb-err">${esc(er.flowers)}</p>` : ''}
-        ${o && o.status === 'error' ? `<p class="bb-err">${esc(this.t('sendError', { msg: o.msg }))}</p>` : ''}
+        ${o && o.status === 'error' ? `<p class="bb-err">${esc(o.tooMany ? this.t('tooMany') : this.t('sendError', { msg: o.msg }))}</p>` : ''}
         <div class="bb-actions">
           ${canSend ? `<button type="submit" class="bb-btn" ${busy ? 'disabled' : ''}>${esc(busy ? this.t('sending') : this.t('submit'))}</button>` : ''}
           ${this.config.whatsapp ? `<button type="button" class="bb-btn ${canSend ? 'ghost' : 'wa'}" data-act="wa">${esc(this.t('whatsapp'))}</button>` : ''}

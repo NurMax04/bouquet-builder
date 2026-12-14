@@ -162,6 +162,44 @@ drop trigger if exists orders_set_total_trg on orders;
 create trigger orders_set_total_trg before insert on orders
   for each row execute function orders_set_total();
 
+-- ------------------------- Защита от спама -------------------------
+-- Лимиты: 3 заказа с одного телефона и 10 с одного адреса за 10 минут, 200 в сутки всего.
+-- Числа можно поднять, если настоящих заказов станет больше.
+alter table orders add column if not exists ip_hash text;
+
+alter table orders drop constraint if exists orders_size_limit;
+alter table orders add constraint orders_size_limit check (
+  pg_column_size(items) <= 8000
+  and pg_column_size(meta) <= 4000
+  and char_length(coalesce(paper_id, '') || coalesce(film_id, '') || coalesce(catalog_bouquet_id, '')) <= 200
+) not valid;
+
+create or replace function orders_guard() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare
+  h json := nullif(current_setting('request.headers', true), '')::json;
+  ip text := coalesce(h->>'cf-connecting-ip', split_part(h->>'x-forwarded-for', ',', 1));
+  digits text := regexp_replace(new.phone, '[^0-9]', '', 'g');
+  since timestamptz := now() - interval '10 minutes';
+begin
+  perform pg_advisory_xact_lock(hashtext('orders_guard'));
+  new.ip_hash := case when ip <> '' then md5(ip) end;
+  if length(digits) < 6 then
+    raise exception 'bad_phone';
+  end if;
+  if (select count(*) from orders where created_at > since and regexp_replace(phone, '[^0-9]', '', 'g') = digits) >= 3
+     or (select count(*) from orders where created_at > since and ip_hash = new.ip_hash) >= 10
+     or (select count(*) from orders where created_at > now() - interval '1 day') >= 200 then
+    raise exception 'too_many_orders';
+  end if;
+  return new;
+end $$;
+
+-- имя триггера идёт по алфавиту раньше orders_set_total_trg
+drop trigger if exists orders_guard_trg on orders;
+create trigger orders_guard_trg before insert on orders
+  for each row execute function orders_guard();
+
 -- ------------------------- Доступ (RLS) -------------------------
 -- Каталог читают все (только активные позиции). Заказ можно создать, но не прочитать:
 -- заказы видит только магазин в панели Supabase (Table Editor → orders).

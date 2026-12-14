@@ -189,6 +189,7 @@ const I18N = {
     sending: 'Отправляем…',
     sentTitle: 'Заказ отправлен',
     sentText: 'Флорист свяжется с вами по номеру {phone}, чтобы подтвердить заказ.',
+    tooMany: 'Слишком много заказов подряд. Подождите 10 минут и попробуйте снова.',
     sendError: 'Заказ не отправился: {msg}. Позвоните нам или напишите в WhatsApp.',
     whatsapp: 'Написать в WhatsApp',
     newOrder: 'Собрать новый букет',
@@ -275,6 +276,7 @@ const I18N = {
     sending: 'Жіберілуде…',
     sentTitle: 'Тапсырыс жіберілді',
     sentText: 'Флорист тапсырысты растау үшін {phone} нөміріне хабарласады.',
+    tooMany: 'Тапсырыс тым жиі жіберілді. 10 минуттан кейін қайталап көріңіз.',
     sendError: 'Тапсырыс жіберілмеді: {msg}. Бізге қоңырау шалыңыз немесе WhatsApp-қа жазыңыз.',
     whatsapp: 'WhatsApp-қа жазу',
     newOrder: 'Жаңа гүлшоқ жинау',
@@ -361,7 +363,10 @@ function sbHeaders(sb) {
   return h;
 }
 async function sbGet(sb, path) {
-  const r = await fetch(sb.url.replace(/\/$/, '') + '/rest/v1/' + path, { headers: sbHeaders(sb) });
+  const opts = { headers: sbHeaders(sb) };
+  // приостановленная база может не отвечать — не ждём дольше 6 секунд
+  if (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) opts.signal = AbortSignal.timeout(6000);
+  const r = await fetch(sb.url.replace(/\/$/, '') + '/rest/v1/' + path, opts);
   if (!r.ok) throw new Error('Supabase ' + r.status + ': ' + (await r.text()));
   return r.json();
 }
@@ -399,7 +404,15 @@ async function loadFromSupabase(sb) {
 async function loadCatalog(config) {
   let raw;
   if (config.catalog) raw = config.catalog;
-  else if (config.supabase && config.supabase.url && config.supabase.anonKey) raw = await loadFromSupabase(config.supabase);
+  else if (config.supabase && config.supabase.url && config.supabase.anonKey) {
+    try {
+      raw = await loadFromSupabase(config.supabase);
+      if (!raw.flowers.length) throw new Error('empty catalog');
+    } catch (e) {
+      console.warn('BouquetBuilder: база недоступна, показан встроенный каталог.', e);
+      raw = DEFAULT_CATALOG;
+    }
+  }
   else if (config.catalogUrl) {
     const r = await fetch(config.catalogUrl);
     if (!r.ok) throw new Error('catalog ' + r.status);
@@ -2114,6 +2127,7 @@ class BouquetApp {
       this.state.order = { status: 'done', data, saved: res.saved };
     } catch (err) {
       this.state.order = { status: 'error', data, msg: err.message };
+      this.state.order.tooMany = /too_many_orders/.test(err.message);
     }
     this.render(['panel']);
   }
@@ -2314,7 +2328,7 @@ class BouquetApp {
         <label>${esc(this.t('card'))}<textarea name="card" placeholder="${esc(this.t('cardPh'))}">${esc(c.card)}</textarea></label>
         <label>${esc(this.t('comment'))}<textarea name="comment">${esc(c.comment)}</textarea></label>
         ${er.flowers ? `<p class="bb-err">${esc(er.flowers)}</p>` : ''}
-        ${o && o.status === 'error' ? `<p class="bb-err">${esc(this.t('sendError', { msg: o.msg }))}</p>` : ''}
+        ${o && o.status === 'error' ? `<p class="bb-err">${esc(o.tooMany ? this.t('tooMany') : this.t('sendError', { msg: o.msg }))}</p>` : ''}
         <div class="bb-actions">
           ${canSend ? `<button type="submit" class="bb-btn" ${busy ? 'disabled' : ''}>${esc(busy ? this.t('sending') : this.t('submit'))}</button>` : ''}
           ${this.config.whatsapp ? `<button type="button" class="bb-btn ${canSend ? 'ghost' : 'wa'}" data-act="wa">${esc(this.t('whatsapp'))}</button>` : ''}
