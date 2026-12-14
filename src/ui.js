@@ -205,6 +205,22 @@ class BouquetApp {
     const b = e.target.closest('[data-act]');
     if (!b || !this.el.contains(b) || b.disabled) return;
     const d = b.dataset;
+    // Басылған батырма экранда сол орнында қалуы керек (iPhone Safari бетті өзі ұстамайды)
+    const keep = ['step', 'next', 'prev', 'clear', 'take', 'choose', 'new', 'lang'].indexOf(d.act) < 0 && d.fk;
+    const top0 = keep ? b.getBoundingClientRect().top : 0;
+    this.handleAct(d);
+    if (keep) {
+      const fix = () => {
+        const n = this.el.querySelector(`[data-fk="${d.fk}"]`);
+        if (!n) return;
+        const dy = n.getBoundingClientRect().top - top0;
+        if (Math.abs(dy) > 1) window.scrollBy(0, dy);
+      };
+      fix();
+      requestAnimationFrame(fix);
+    }
+  }
+  handleAct(d) {
     switch (d.act) {
       case 'step': this.goStep(+d.n); break;
       case 'next': this.goStep(this.state.step + 1); break;
